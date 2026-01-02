@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>محفظتي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --ios-blue: #007AFF;
+            --ios-green: #34C759;
+            --ios-red: #FF3B30;
+            --ios-orange: #FF9500;
+            --ios-purple: #AF52DE;
+            --ios-pink: #FF2D55;
+            --ios-teal: #5AC8FA;
+            --ios-indigo: #5856D6;
+            --bg-primary: #F2F2F7;
+            --bg-secondary: #FFFFFF;
+            --bg-tertiary: #E5E5EA;
+            --text-primary: #000000;
+            --text-secondary: #3C3C43;
+            --text-tertiary: #8E8E93;
+            --separator: rgba(60, 60, 67, 0.12);
+            --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .dark {
+            --bg-primary: #000000;
+            --bg-secondary: #1C1C1E;
+            --bg-tertiary: #2C2C2E;
+            --text-primary: #FFFFFF;
+            --text-secondary: #EBEBF5;
+            --text-tertiary: #8E8E93;
+            --separator: rgba(84, 84, 88, 0.65);
+            --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            overflow-x: hidden;
+        }
+
+        /* iOS Safe Areas */
+        .safe-area-top {
+            padding-top: env(safe-area-inset-top, 20px);
+        }
+
+        .safe-area-bottom {
+            padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 80px);
+        }
+
+        /* Header */
+        .header {
+            background: var(--bg-secondary);
+            padding: 20px;
+            padding-top: calc(env(safe-area-inset-top, 20px) + 15px);
+            border-bottom: 0.5px solid var(--separator);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .sync-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 22px;
+            background: var(--bg-tertiary);
+            border: none;
+            color: var(--ios-blue);
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .sync-btn:active {
+            transform: scale(0.95);
+        }
+
+        .sync-btn.spinning i {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Balance Card */
+        .balance-card {
+            background: linear-gradient(135deg, var(--ios-blue) 0%, var(--ios-indigo) 100%);
+            border-radius: 20px;
+            padding: 24px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 122, 255, 0.3);
+        }
+
+        .balance-label {
+            font-size: 15px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .balance-amount {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .balance-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .balance-stat {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 14px;
+            padding: 14px;
+            backdrop-filter: blur(10px);
+        }
+
+        .balance-stat-label {
+            font-size: 13px;
+            opacity: 0.9;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .balance-stat-value {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .stat-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .stat-icon.income {
+            background: var(--ios-green);
+        }
+
+        .stat-icon.expense {
+            background: var(--ios-red);
+        }
+
+        /* Content */
+        .content {
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 0 4px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .section-action {
+            color: var(--ios-blue);
+            font-size: 16px;
+            font-weight: 500;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* iOS Card Group */
+        .card-group {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Transaction Item */
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 16px;
+            gap: 14px;
+            transition: background 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .transaction-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 70px;
+            left: 16px;
+            height: 0.5px;
+            background: var(--separator);
+        }
+
+        .transaction-item:active {
+            background: var(--bg-tertiary);
+        }
+
+        .transaction-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .transaction-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .transaction-title {
+            font-size: 17px;
+            font-weight: 500;
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .transaction-meta {
+            font-size: 14px;
+            color: var(--text-tertiary);
+        }
+
+        .transaction-amount {
+            font-size: 17px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .transaction-amount.income {
+            color: var(--ios-green);
+        }
+
+        .transaction-amount.expense {
+            color: var(--ios-red);
+        }
+
+        .transaction-delete {
+            width: 32px;
+            height: 32px;
+            border-radius: 16px;
+            background: rgba(255, 59, 48, 0.1);
+            border: none;
+            color: var(--ios-red);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.2s;
+        }
+
+        .transaction-item:hover .transaction-delete {
+            opacity: 1;
+        }
+
+        /* Category Icons */
+        .cat-salary { background: linear-gradient(135deg, #34C759, #30B350); color: white; }
+        .cat-investment { background: linear-gradient(135deg, #5856D6, #4B49BE); color: white; }
+        .cat-gift { background: linear-gradient(135deg, #FF2D55, #E6264C); color: white; }
+        .cat-food { background: linear-gradient(135deg, #FF9500, #E68600); color: white; }
+        .cat-transport { background: linear-gradient(135deg, #5AC8FA, #4AB8EA); color: white; }
+        .cat-shopping { background: linear-gradient(135deg, #FF2D55, #E6264C); color: white; }
+        .cat-bills { background: linear-gradient(135deg, #FF9500, #E68600); color: white; }
+        .cat-entertainment { background: linear-gradient(135deg, #AF52DE, #9E49C8); color: white; }
+        .cat-health { background: linear-gradient(135deg, #FF3B30, #E6352B); color: white; }
+        .cat-education { background: linear-gradient(135deg, #007AFF, #006EE6); color: white; }
+        .cat-other { background: linear-gradient(135deg, #8E8E93, #7D7D82); color: white; }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-tertiary);
+        }
+
+        .empty-state i {
+            font-size: 50px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+        }
+
+        /* Loading */
+        .loading-state {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .ios-spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid var(--bg-tertiary);
+            border-top-color: var(--ios-blue);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        /* FAB */
+        .fab {
+            position: fixed;
+            bottom: calc(env(safe-area-inset-bottom, 20px) + 20px);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            border-radius: 30px;
+            background: var(--ios-blue);
+            color: white;
+            border: none;
+            font-size: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0, 122, 255, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+        }
+
+        .fab:active {
+            transform: translateX(-50%) scale(0.92);
+        }
+
+        /* iOS Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-sheet {
+            background: var(--bg-secondary);
+            border-radius: 20px 20px 0 0;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+            padding-bottom: env(safe-area-inset-bottom, 20px);
+        }
+
+        .modal-overlay.active .modal-sheet {
+            transform: translateY(0);
+        }
+
+        .modal-handle {
+            width: 36px;
+            height: 5px;
+            background: var(--bg-tertiary);
+            border-radius: 3px;
+            margin: 10px auto 0;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 0.5px solid var(--separator);
+        }
+
+        .modal-header h2 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 30px;
+            height: 30px;
+            border-radius: 15px;
+            background: var(--bg-tertiary);
+            border: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        /* iOS Form */
+        .ios-form-group {
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+
+        .ios-form-row {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            gap: 12px;
+        }
+
+        .ios-form-row:not(:last-child) {
+            border-bottom: 0.5px solid var(--separator);
+        }
+
+        .ios-form-row label {
+            font-size: 16px;
+            color: var(--text-primary);
+            min-width: 80px;
+        }
+
+        .ios-form-row input,
+        .ios-form-row select {
+            flex: 1;
+            background: none;
+            border: none;
+            font-size: 16px;
+            color: var(--text-primary);
+            text-align: left;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .ios-form-row input::placeholder {
+            color: var(--text-tertiary);
+        }
+
+        /* Type Selector */
+        .type-selector {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 16px;
+        }
+
+        .type-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .type-btn.active {
+            background: var(--bg-secondary);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .type-btn.expense.active {
+            color: var(--ios-red);
+        }
+
+        .type-btn.income.active {
+            color: var(--ios-green);
+        }
+
+        /* Category Grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .category-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 8px;
+            border: none;
+            background: var(--bg-tertiary);
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .category-btn.active {
+            background: var(--ios-blue);
+            color: white;
+        }
+
+        .category-btn .cat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .category-btn span {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Submit Button */
+        .ios-submit {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            background: var(--ios-blue);
+            color: white;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ios-submit:active:not(:disabled) {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        .ios-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Delete Modal */
+        .delete-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+        }
+
+        .delete-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .delete-modal-content {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 300px;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.2s;
+        }
+
+        .delete-modal.active .delete-modal-content {
+            transform: scale(1);
+        }
+
+        .delete-modal-body {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .delete-modal-body i {
+            font-size: 44px;
+            color: var(--ios-red);
+            margin-bottom: 16px;
+        }
+
+        .delete-modal-body h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .delete-modal-body p {
+            font-size: 14px;
+            color: var(--text-tertiary);
+        }
+
+        .delete-modal-actions {
+            border-top: 0.5px solid var(--separator);
+            display: flex;
+        }
+
+        .delete-modal-actions button {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            background: none;
+            font-family: inherit;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .delete-modal-actions button:first-child {
+            border-left: 0.5px solid var(--separator);
+            color: var(--ios-blue);
+            font-weight: 400;
+        }
+
+        .delete-modal-actions button:last-child {
+            color: var(--ios-red);
+            font-weight: 600;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: calc(env(safe-area-inset-top, 20px) + 60px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            padding: 14px 24px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            z-index: 1002;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.success i { color: var(--ios-green); }
+        .toast.error i { color: var(--ios-red); }
+
+        /* Filter Pills */
+        .filter-pills {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 4px 0;
+            margin-bottom: 16px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .filter-pills::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-pill {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: var(--bg-secondary);
+            border: none;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-pill.active {
+            background: var(--ios-blue);
+            color: white;
+        }
+
+        /* Connection Badge */
+        .connection-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--bg-tertiary);
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+
+        .connection-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-tertiary);
+        }
+
+        .connection-dot.connected { background: var(--ios-green); }
+        .connection-dot.error { background: var(--ios-red); }
+        .connection-dot.loading {
+            background: var(--ios-orange);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: slideUp 0.4s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <h1>محفظتي</h1>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <div class="connection-badge">
+                    <span class="connection-dot loading" id="connectionDot"></span>
+                    <span id="connectionText">جاري الاتصال</span>
+                </div>
+                <button class="sync-btn" id="syncBtn" onclick="loadTransactions()">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Balance Card -->
+        <div class="balance-card">
+            <div class="balance-label">الرصيد الحالي</div>
+            <div class="balance-amount" id="balance">٠٫٠٠ ر.س</div>
+            <div class="balance-stats">
+                <div class="balance-stat">
+                    <div class="balance-stat-label">
+                        <span class="stat-icon income"><i class="fas fa-arrow-down"></i></span>
+                        الدخل
+                    </div>
+                    <div class="balance-stat-value" id="totalIncome">٠٫٠٠</div>
+                </div>
+                <div class="balance-stat">
+                    <div class="balance-stat-label">
+                        <span class="stat-icon expense"><i class="fas fa-arrow-up"></i></span>
+                        المصاريف
+                    </div>
+                    <div class="balance-stat-value" id="totalExpense">٠٫٠٠</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <div class="content">
+        <!-- Filter -->
+        <div class="filter-pills" id="filterPills">
+            <button class="filter-pill active" data-filter="all">الكل</button>
+            <button class="filter-pill" data-filter="income">الدخل</button>
+            <button class="filter-pill" data-filter="expense">المصاريف</button>
+        </div>
+
+        <!-- Transactions Section -->
+        <div class="section">
+            <div class="section-header">
+                <h2 class="section-title">المعاملات</h2>
+                <span id="transactionCount" style="color: var(--text-tertiary); font-size: 15px;">0 معاملة</span>
+            </div>
+
+            <div class="card-group" id="transactionsList">
+                <div class="loading-state">
+                    <div class="ios-spinner"></div>
+                    <p style="color: var(--text-tertiary);">جاري التحميل...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAB -->
+    <button class="fab" onclick="openAddModal()">
+        <i class="fas fa-plus"></i>
+    </button>
+
+    <!-- Add Modal -->
+    <div class="modal-overlay" id="addModal">
+        <div class="modal-sheet">
+            <div class="modal-handle"></div>
+            <div class="modal-header">
+                <h2>إضافة معاملة</h2>
+                <button class="modal-close" onclick="closeAddModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="transactionForm">
+                    <!-- Type Selector -->
+                    <div class="type-selector">
+                        <button type="button" class="type-btn expense active" data-type="expense">
+                            <i class="fas fa-arrow-up"></i>
+                            مصروف
+                        </button>
+                        <button type="button" class="type-btn income" data-type="income">
+                            <i class="fas fa-arrow-down"></i>
+                            دخل
+                        </button>
+                    </div>
+
+                    <!-- Category Grid -->
+                    <div class="category-grid" id="categoryGrid">
+                        <!-- Filled by JS -->
+                    </div>
+
+                    <!-- Form Fields -->
+                    <div class="ios-form-group">
+                        <div class="ios-form-row">
+                            <label>المبلغ</label>
+                            <input type="number" id="formAmount" placeholder="0.00" step="0.01" min="0.01" required>
+                        </div>
+                        <div class="ios-form-row">
+                            <label>الوصف</label>
+                            <input type="text" id="formNote" placeholder="اختياري">
+                        </div>
+                        <div class="ios-form-row">
+                            <label>التاريخ</label>
+                            <input type="date" id="formDate" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="ios-submit" id="submitBtn">
+                        إضافة المعاملة
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Modal -->
+    <div class="delete-modal" id="deleteModal">
+        <div class="delete-modal-content">
+            <div class="delete-modal-body">
+                <i class="fas fa-trash-alt"></i>
+                <h3>حذف المعاملة</h3>
+                <p>هل أنت متأكد من حذف هذه المعاملة؟</p>
+            </div>
+            <div class="delete-modal-actions">
+                <button onclick="closeDeleteModal()">إلغاء</button>
+                <button onclick="confirmDelete()">حذف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastText"></span>
+    </div>
+
+    <script>
+        // Dark mode
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            document.documentElement.classList.toggle('dark', e.matches);
+        });
+
+        // API
+        const API_URL = 'https://script.google.com/macros/s/AKfycbyPCXxskdF2U8TtbgssJkEbcjtgqhh1PVvK6_yw1XGRzge2w0WOFj_Eyn4PD6UuFXxg/exec';
+
+        // State
+        let transactions = [];
+        let currentFilter = 'all';
+        let currentType = 'expense';
+        let currentCategory = 'food';
+        let deleteId = null;
+
+        // Categories
+        const expenseCategories = [
+            { id: 'food', icon: 'fa-utensils', label: 'طعام', class: 'cat-food' },
+            { id: 'transport', icon: 'fa-car', label: 'مواصلات', class: 'cat-transport' },
+            { id: 'shopping', icon: 'fa-bag-shopping', label: 'تسوق', class: 'cat-shopping' },
+            { id: 'bills', icon: 'fa-file-invoice', label: 'فواتير', class: 'cat-bills' },
+            { id: 'entertainment', icon: 'fa-film', label: 'ترفيه', class: 'cat-entertainment' },
+            { id: 'health', icon: 'fa-heart-pulse', label: 'صحة', class: 'cat-health' },
+            { id: 'education', icon: 'fa-graduation-cap', label: 'تعليم', class: 'cat-education' },
+            { id: 'other', icon: 'fa-ellipsis', label: 'أخرى', class: 'cat-other' }
+        ];
+
+        const incomeCategories = [
+            { id: 'salary', icon: 'fa-wallet', label: 'راتب', class: 'cat-salary' },
+            { id: 'investment', icon: 'fa-chart-line', label: 'استثمار', class: 'cat-investment' },
+            { id: 'gift', icon: 'fa-gift', label: 'هدية', class: 'cat-gift' },
+            { id: 'other', icon: 'fa-ellipsis', label: 'أخرى', class: 'cat-other' }
+        ];
+
+        // DOM
+        const form = document.getElementById('transactionForm');
+        const dateInput = document.getElementById('formDate');
+
+        // Init
+        dateInput.valueAsDate = new Date();
+        renderCategoryGrid();
+        loadTransactions();
+
+        // Render category grid
+        function renderCategoryGrid() {
+            const cats = currentType === 'expense' ? expenseCategories : incomeCategories;
+            const grid = document.getElementById('categoryGrid');
+
+            grid.innerHTML = cats.map(cat => `
+                <button type="button" class="category-btn ${cat.id === currentCategory ? 'active' : ''}" data-category="${cat.id}">
+                    <div class="cat-icon ${cat.class}">
+                        <i class="fas ${cat.icon}"></i>
+                    </div>
+                    <span>${cat.label}</span>
+                </button>
+            `).join('');
+
+            // Check if current category exists in new type
+            if (!cats.find(c => c.id === currentCategory)) {
+                currentCategory = cats[0].id;
+                grid.querySelector('.category-btn').classList.add('active');
+            }
+        }
+
+        // Type selector
+        document.querySelectorAll('.type-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentType = btn.dataset.type;
+                currentCategory = currentType === 'expense' ? 'food' : 'salary';
+                renderCategoryGrid();
+            });
+        });
+
+        // Category selector
+        document.getElementById('categoryGrid').addEventListener('click', (e) => {
+            const btn = e.target.closest('.category-btn');
+            if (btn) {
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.category;
+            }
+        });
+
+        // Filter
+        document.getElementById('filterPills').addEventListener('click', (e) => {
+            if (e.target.classList.contains('filter-pill')) {
+                document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+                e.target.classList.add('active');
+                currentFilter = e.target.dataset.filter;
+                renderTransactions();
+            }
+        });
+
+        // Load transactions
+        async function loadTransactions() {
+            const syncBtn = document.getElementById('syncBtn');
+            syncBtn.classList.add('spinning');
+            updateConnection('loading', 'جاري الاتصال');
+
+            document.getElementById('transactionsList').innerHTML = `
+                <div class="loading-state">
+                    <div class="ios-spinner"></div>
+                    <p style="color: var(--text-tertiary);">جاري التحميل...</p>
+                </div>
+            `;
+
+            try {
+                const res = await fetch(`${API_URL}?action=get`, {
+                    method: 'GET',
+                    redirect: 'follow'
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    transactions = (data.data || []).map(item => ({
+                        id: String(item.id || ''),
+                        type: item.type || 'expense',
+                        category: item.category || 'other',
+                        amount: parseFloat(item.amount) || 0,
+                        date: item.date || new Date().toISOString().split('T')[0],
+                        note: item.note || ''
+                    })).sort((a, b) => new Date(b.date) - new Date(a.date));
+
+                    updateConnection('connected', 'متصل');
+                    updateUI();
+                } else {
+                    throw new Error(data.error);
+                }
+            } catch (err) {
+                console.error('Load error:', err);
+                updateConnection('error', 'فشل الاتصال');
+
+                // Show existing data if available
+                if (transactions.length > 0) {
+                    updateUI();
+                    showToast('فشل التحديث - عرض البيانات المحفوظة', 'error');
+                } else {
+                    document.getElementById('transactionsList').innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-shield-halved"></i>
+                            <p>يتطلب التطبيق إذن للوصول<br>
+                            <small style="opacity: 0.7;">اضغط "Allow additional resources" في الأعلى</small></p>
+                        </div>
+                    `;
+                }
+            } finally {
+                syncBtn.classList.remove('spinning');
+            }
+        }
+
+        // Add transaction
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'جاري الإضافة...';
+
+            const transaction = {
+                id: Date.now().toString(),
+                type: currentType,
+                category: currentCategory,
+                amount: parseFloat(document.getElementById('formAmount').value),
+                date: document.getElementById('formDate').value,
+                note: document.getElementById('formNote').value.trim(),
+                timestamp: new Date().toISOString()
+            };
+
+            try {
+                // Use URL with query parameter for Google Apps Script
+                const url = `${API_URL}?action=add&row=${encodeURIComponent(JSON.stringify(transaction))}`;
+                const res = await fetch(url, {
+                    method: 'GET',
+                    redirect: 'follow'
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    showToast('تمت الإضافة بنجاح', 'success');
+                    closeAddModal();
+                    form.reset();
+                    dateInput.valueAsDate = new Date();
+
+                    // Add locally first for instant feedback
+                    transactions.unshift(transaction);
+                    updateUI();
+
+                    // Then refresh from server
+                    setTimeout(() => loadTransactions(), 1000);
+                } else {
+                    throw new Error(data.error);
+                }
+            } catch (err) {
+                console.error('Add error:', err);
+                showToast('فشل في الإضافة', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'إضافة المعاملة';
+            }
+        });
+
+        // Delete transaction
+        async function deleteTransaction(id) {
+            // Show loading state
+            showToast('جاري الحذف...', 'success');
+
+            try {
+                const res = await fetch(`${API_URL}?action=delete&id=${id}`, {
+                    method: 'GET',
+                    redirect: 'follow'
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    // Remove locally for instant feedback
+                    transactions = transactions.filter(t => String(t.id) !== String(id));
+                    updateUI();
+                    showToast('تم الحذف من التطبيق و Google Sheets ✓', 'success');
+
+                    // Refresh from server to confirm
+                    setTimeout(() => loadTransactions(), 1500);
+                } else {
+                    throw new Error(data.error || 'فشل الحذف');
+                }
+            } catch (err) {
+                console.error('Delete error:', err);
+                // Still remove locally if server fails
+                transactions = transactions.filter(t => String(t.id) !== String(id));
+                updateUI();
+                showToast('تم الحذف محلياً - قد يحتاج مزامنة', 'error');
+            }
+        }
+
+        // Update UI
+        function updateUI() {
+            updateStats();
+            renderTransactions();
+        }
+
+        // Update stats
+        function updateStats() {
+            const income = transactions.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+            const expense = transactions.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+            const balance = income - expense;
+
+            document.getElementById('balance').textContent = formatCurrency(balance);
+            document.getElementById('totalIncome').textContent = formatAmount(income);
+            document.getElementById('totalExpense').textContent = formatAmount(expense);
+        }
+
+        // Render transactions
+        function renderTransactions() {
+            const filtered = currentFilter === 'all'
+                ? transactions
+                : transactions.filter(t => t.type === currentFilter);
+
+            document.getElementById('transactionCount').textContent = `${filtered.length} معاملة`;
+
+            if (filtered.length === 0) {
+                document.getElementById('transactionsList').innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-receipt"></i>
+                        <p>لا توجد معاملات</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const allCats = [...expenseCategories, ...incomeCategories];
+
+            document.getElementById('transactionsList').innerHTML = filtered.map(t => {
+                const cat = allCats.find(c => c.id === t.category) || allCats[allCats.length - 1];
+                return `
+                    <div class="transaction-item" onclick="event.stopPropagation()">
+                        <div class="transaction-icon ${cat.class}">
+                            <i class="fas ${cat.icon}"></i>
+                        </div>
+                        <div class="transaction-info">
+                            <div class="transaction-title">${escapeHtml(t.note) || cat.label}</div>
+                            <div class="transaction-meta">${formatDate(t.date)}</div>
+                        </div>
+                        <div class="transaction-amount ${t.type}">
+                            ${t.type === 'income' ? '+' : '-'}${formatAmount(t.amount)}
+                        </div>
+                        <button class="transaction-delete" onclick="openDeleteModal('${t.id}')" style="opacity: 1;">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Helpers
+        function formatCurrency(amount) {
+            const formatted = Math.abs(amount).toLocaleString('ar-SA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            return (amount < 0 ? '-' : '') + formatted + ' ر.س';
+        }
+
+        function formatAmount(amount) {
+            return amount.toLocaleString('ar-SA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '';
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('ar-SA', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function updateConnection(status, text) {
+            document.getElementById('connectionDot').className = 'connection-dot ' + status;
+            document.getElementById('connectionText').textContent = text;
+        }
+
+        // Modals
+        function openAddModal() {
+            document.getElementById('addModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function openDeleteModal(id) {
+            deleteId = id;
+            document.getElementById('deleteModal').classList.add('active');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.remove('active');
+            deleteId = null;
+        }
+
+        async function confirmDelete() {
+            if (deleteId) {
+                closeDeleteModal();
+                await deleteTransaction(deleteId);
+            }
+        }
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = toast.querySelector('i');
+            document.getElementById('toastText').textContent = message;
+
+            toast.className = 'toast ' + type;
+            icon.className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        // Close modals on overlay click
+        document.getElementById('addModal').addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal-overlay')) closeAddModal();
+        });
+
+        document.getElementById('deleteModal').addEventListener('click', (e) => {
+            if (e.target.classList.contains('delete-modal')) closeDeleteModal();
+        });
+    </script>
+</body>
+</html>
